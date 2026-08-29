@@ -382,25 +382,45 @@ return [
             'icon' => 'fas fa-fw fa-arrow-trend-up',
             'can' => 'perceptions.view.*',
         ],
-        [
-            'text' => 'Rapports',
-            'icon' => 'fas fa-fw fa-chart-column',
-            'can' => 'perceptions.view',
-            'submenu' => [
-                [
-                    'text' => 'Financier',
-                    'url' => 'finance/rapports',
+//        [
+//            'text' => 'Rapports',
+//            'icon' => 'fas fa-fw fa-chart-column',
+//            'can' => 'perceptions.view',
+//            'submenu' => [
+//                [
+//                    'text' => 'Financier',
+//                    'url' => 'finance/rapports',
+//                ],
+//                 [
+//                    'text' => 'Insovables',
+//                    'url' => 'finance/insolvables'
+//                ],
+//               /* [
+//                    'text' => 'Frais',
+//                    'route' => 'admin.rapports.index',
+//                ],*/
+//            ],
+//        ],
+        ...(!in_array(auth()->user()->email ?? '', [
+            'auguy@cs-saintfx.com',
+            'fils@cs-saintfx.com'
+        ]) ? [
+            [
+                'text' => 'Rapports',
+                'icon' => 'fas fa-fw fa-chart-column',
+                'can' => 'perceptions.view',
+                'submenu' => [
+                    [
+                        'text' => 'Financier',
+                        'url' => 'finance/rapports',
+                    ],
+                    [
+                        'text' => 'Insolvables',
+                        'url' => 'finance/insolvables',
+                    ],
                 ],
-                 [
-                    'text' => 'Insovables',
-                    'url' => 'finance/insolvables'
-                ],
-               /* [
-                    'text' => 'Frais',
-                    'route' => 'admin.rapports.index',
-                ],*/
             ],
-        ],
+        ] : []),
 /*        [
             'text' => 'Rapports',
             'icon' => 'fas fa-fw fa-chart-column',
